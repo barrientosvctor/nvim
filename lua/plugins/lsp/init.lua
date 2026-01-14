@@ -6,11 +6,21 @@ return {
             cmd = { "Mason", "MasonInstall", "MasonInstallAll", "MasonUpdate" },
             opts = {},
         },
+		{
+		"ray-x/lsp_signature.nvim",
+		event = "InsertEnter",
+		opts = {
+			bind = true,
+			handler_opts = {
+				border = "rounded"
+			}
+		},
+		}
     },
     config = function()
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
         local lspconfig = require("lspconfig")
-        local servers = { "ts_ls", "lua_ls", "clangd", "pylsp", "html", "cssls" }
+        local servers = { "ts_ls", "lua_ls", "clangd", "pylsp", "html", "cssls", "cmake" }
 
         for _, lsp in ipairs(servers) do
             lspconfig[lsp].setup {
