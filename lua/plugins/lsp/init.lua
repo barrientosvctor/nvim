@@ -2,7 +2,7 @@ return {
     "neovim/nvim-lspconfig",
     dependencies = {
         {
-            "williamboman/mason.nvim",
+            "mason-org/mason.nvim",
             cmd = { "Mason", "MasonInstall", "MasonInstallAll", "MasonUpdate" },
             opts = {},
         },
@@ -19,13 +19,11 @@ return {
     },
     config = function()
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
-        local lspconfig = require("lspconfig")
         local servers = { "ts_ls", "lua_ls", "clangd", "pylsp", "html", "cssls", "cmake" }
 
         for _, lsp in ipairs(servers) do
-            lspconfig[lsp].setup {
-                capabilities = capabilities
-            }
+		vim.lsp.config(lsp, { capabilities = capabilities })
+		vim.lsp.enable(lsp)
         end
 
         vim.api.nvim_create_autocmd("LspAttach", {

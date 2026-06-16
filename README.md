@@ -4,6 +4,7 @@
 
 * [Neovim](https://neovim.io/) >= **0.12.3** version.
 * [Fzf](https://github.com/junegunn/fzf) > **0.25** version.
+* [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) >= **0.26.1**. (installed via your package manager, not **npm**)
 
 ## Suggested requeriments
 
