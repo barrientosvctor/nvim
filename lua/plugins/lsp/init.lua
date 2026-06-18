@@ -19,7 +19,9 @@ return {
     },
     config = function()
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
-        local servers = { "ts_ls", "lua_ls", "clangd", "pylsp", "html", "cssls", "cmake" }
+        local servers = { "ts_ls", "lua_ls", "clangd", "pyright", "html", "cssls", "cmake" }
+
+	vim.diagnostic.config({ virtual_text = true })
 
         for _, lsp in ipairs(servers) do
 		vim.lsp.config(lsp, { capabilities = capabilities })
@@ -36,8 +38,17 @@ return {
                 vim.keymap.set("n", "<Leader>ca", vim.lsp.buf.code_action, opts)
                 vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
                 vim.keymap.set("i", "<C-s>", vim.lsp.buf.signature_help, opts)
-                vim.keymap.set("n", "<Leader>dn", vim.diagnostic.goto_next, opts)
-                vim.keymap.set("n", "<Leader>dp", vim.diagnostic.goto_prev, opts)
+                vim.keymap.set("n", "<Leader>dn", function()
+			vim.diagnostic.jump({
+				count = 1,
+				on_jump = function()
+					vim.diagnostic.open_float()
+				end
+			})
+		end, opts)
+                vim.keymap.set("n", "<Leader>dp", function()
+			vim.diagnostic.setloclist({ open = true })
+                end, opts)
                 vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
                 vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
                 vim.keymap.set("n", "gI", vim.lsp.buf.implementation, opts)
