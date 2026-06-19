@@ -1,3 +1,17 @@
+require("mason").setup()
+require("mason-lspconfig").setup()
+
+require("lsp_signature").setup {
+    bind = true,
+    handler_opts = {
+        border = "rounded"
+    }
+}
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
+
+vim.lsp.config("*", { capabilities = capabilities })
 vim.diagnostic.config({ virtual_text = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -31,4 +45,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return vim.lsp.buf.format()
         end, { desc = "Auto format the actual buffer." })
     end
+})
+
+-- CUSTOM SETTINGS FOR INDIVIDUAL LSP
+vim.lsp.config("lua_ls", {
+    settings = {
+        Lua = {
+            diagnostics = { globals = { "vim" } }
+        }
+    }
 })

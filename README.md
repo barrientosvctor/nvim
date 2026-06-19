@@ -20,17 +20,17 @@
 > Unix, Linux
 
 ```shell
-$ git clone --depth 1 https://github.com/barrientosvctor/nvim.git ~/.config/nvim
+$ git clone --depth=1 https://github.com/barrientosvctor/nvim.git ~/.config/nvim
 ```
 
 > Windows Powershell
 
 ```powershell
-$ git clone https://github.com/barrientosvctor/nvim.git "$env:LOCALAPPDATA\nvim"
+$ git clone --depth=1 https://github.com/barrientosvctor/nvim.git "$env:LOCALAPPDATA\nvim"
 ```
 
 **2.** Open Neovim.
 
-```shell
-$ nvim
-```
+**Note:** Because I'm using `mason-lspconfig`, it's not necessary enabling each
+individual LSP manually. Once you install a LSP from Mason, automatically loads
+it when you open a file.
