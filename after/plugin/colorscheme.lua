@@ -1,1 +1,1 @@
--- require("abyss").setup {}
+require("abyss").setup {}
