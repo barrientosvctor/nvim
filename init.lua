@@ -18,5 +18,6 @@ vim.opt.undofile = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.cursorline = true
 
-require("core.keymaps")
-require("core.plugins")
+require("keymaps")
+require("autocmds")
+require("plugins")
