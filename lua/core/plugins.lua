@@ -5,7 +5,8 @@ vim.pack.add({
 
     { src = gh("nvim-tree/nvim-web-devicons") },
     { src = gh("nvim-tree/nvim-tree.lua") },
-    { src = gh("ibhagwan/fzf-lua") },
+    { src = gh("nvim-telescope/telescope.nvim") },
+    { src = gh("nvim-lua/plenary.nvim") },
 
     { src = gh("neovim/nvim-lspconfig") },
     { src = gh("mason-org/mason.nvim") },
