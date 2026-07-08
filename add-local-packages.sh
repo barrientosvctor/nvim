@@ -1,6 +1,6 @@
 #!/bin/bash
 
-neovim_config_path="$XDG_CONFIG_HOME/nvim"
+neovim_config_path="$HOME/.config/nvim"
 
 if [[ ! -d "$neovim_config_path" ]]; then
     echo "Neovim config folder does not exist."
