@@ -4,6 +4,7 @@ vim.pack.add({
     { src = gh("nvim-treesitter/nvim-treesitter") },
 
     { src = gh("nvim-tree/nvim-web-devicons") },
+    { src = gh("nvim-lualine/lualine.nvim") },
     { src = gh("nvim-tree/nvim-tree.lua") },
     { src = gh("nvim-telescope/telescope.nvim") },
     { src = gh("nvim-lua/plenary.nvim") },
