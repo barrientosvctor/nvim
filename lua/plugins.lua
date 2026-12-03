@@ -25,4 +25,8 @@ vim.pack.add({
     { src = gh("nvim-neotest/nvim-nio") },
     { src = gh("rcarriga/nvim-dap-ui") },
     { src = gh("theHamsta/nvim-dap-virtual-text") },
+
+    { src = gh("folke/which-key.nvim") },
+
+    { src = gh("tpope/vim-fugitive") },
 })
