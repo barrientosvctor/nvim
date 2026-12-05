@@ -26,7 +26,7 @@ require("lazy").setup({
                 "gzip",
                 "man",
                 "matchit",
-                "netrwPlugin",
+                -- "netrwPlugin",
                 "osc52",
                 "rplugin",
                 "shada",
