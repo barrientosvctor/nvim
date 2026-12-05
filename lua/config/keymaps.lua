@@ -37,3 +37,5 @@ vim.api.nvim_create_user_command("ToggleBackground", function()
         vim.o.background = "dark"
     end
 end, {})
+
+map("n", "<leader>fe", ":Ex<cr>")
