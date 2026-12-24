@@ -42,3 +42,4 @@ require("lazy").setup({
 })
 
 require("config.lsp")
+vim.cmd.colorscheme("abyss")
